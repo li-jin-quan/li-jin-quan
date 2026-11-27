@@ -4,7 +4,7 @@
 <p align="center">
   <a href="https://github.com/li-jin-quan"><img src="https://img.shields.io/badge/GitHub-li--jin--quan-181717?style=flat-square&logo=github&logoColor=white"></a>
   <a href="https://github.com/sonos/tract/pulls?q=is%3Apr+author%3Ali-jin-quan+is%3Amerged"><img src="https://img.shields.io/badge/sonos%2Ftract-4%20security%20PRs%20merged-4C9F38?style=flat-square&logo=rust&logoColor=white"></a>
-  <img src="https://img.shields.io/badge/Upstream%20PRs-28%20%C2%B7%2012%20merged-blueviolet?style=flat-square">
+  <img src="https://img.shields.io/badge/Upstream%20PRs-28%20%C2%B7%2013%20merged-blueviolet?style=flat-square">
   <img src="https://img.shields.io/badge/GHSA-2%20advisory%20credits-4C9F38?style=flat-square&logo=github">
   <img src="https://img.shields.io/badge/CVE-CVE--2026--115909-red?style=flat-square">
   <img src="https://img.shields.io/badge/RUSTSEC-2%20advisories%20authored-4C9F38?style=flat-square&logo=rust&logoColor=white">
@@ -32,7 +32,7 @@ issue? DM me on Telegram — I read everything, and I answer security reports fi
 
 Offensive-security-minded engineer who builds and breaks systems for a living — then ships the fixes.
 
-- 🕵️ **Security researcher** — independent audits of the Rust AI/ML supply chain: **28 upstream PRs** submitted (CWE-770 / CWE-190 / CWE-248 class), of which **12 are merged** — 4 in `sonos/tract`, 1 in `huggingface/hf-hub`, 1 in `zip-rs/zip2`, 1 in `tracel-ai/burn`, 1 in `daac-tools/vibrato`, 2 in `contentauth/c2pa-rs`, 2 advisories in `rustsec/advisory-db` — and 12 are under review (four are non-security: one unmaintained advisory, one feature, one test-only change, one documentation-only). Every one is a substantive change to upstream code, not a typo fix — see the list below. Two published GitHub Security Advisories carry my credit: one as **reporter** (`sonos/tract`), one as **remediation developer** (`zip-rs/zip2`). Plus a full private-disclosure cycle on `eazip`: report → maintainer fix → signed credit in the release notes → RUSTSEC advisory authored.
+- 🕵️ **Security researcher** — independent audits of the Rust AI/ML supply chain: **28 upstream PRs** submitted (CWE-770 / CWE-190 / CWE-248 class), of which **13 are merged** — 4 in `sonos/tract`, 1 in `huggingface/hf-hub`, 1 in `huggingface/candle`, 1 in `zip-rs/zip2`, 1 in `tracel-ai/burn`, 1 in `daac-tools/vibrato`, 2 in `contentauth/c2pa-rs`, 2 advisories in `rustsec/advisory-db` — and 11 are under review (four are non-security: one unmaintained advisory, one feature, one test-only change, one documentation-only). Every one is a substantive change to upstream code, not a typo fix — see the list below. Two published GitHub Security Advisories carry my credit: one as **reporter** (`sonos/tract`), one as **remediation developer** (`zip-rs/zip2`). Plus a full private-disclosure cycle on `eazip`: report → maintainer fix → signed credit in the release notes → RUSTSEC advisory authored.
 - 🌐 **International bounty experience** — registered researcher on HackerOne (`0xNuoyaArk`) and Immunefi (Web3 / smart-contract security); familiar with report writing and triage workflows end to end.
 - 🦀 **Rust deep-diver** — using Rust since 2016; strong on ownership, borrowing, `unsafe`, FFI, and system-level security.
 - 🤖 **AI-native** — private LLM deployment, AI coding assistants, RAG-based customer service, DevSecOps.
@@ -44,7 +44,7 @@ Offensive-security-minded engineer who builds and breaks systems for a living �
 
 ## 🚀 Open-Source Security Work
 
-### Merged — 12 PRs across 7 repositories
+### Merged — 13 PRs across 8 repositories
 
 | PR | What it fixes |
 |---|---|
@@ -56,6 +56,7 @@ Offensive-security-minded engineer who builds and breaks systems for a living �
 | [#984](https://github.com/zip-rs/zip2/pull/984) | `zip-rs/zip2` — a symlink entry with a huge **declared** size drove `with_capacity` before a single byte was read (CWE-770). Merged through GitHub's merge queue on 2026-09-14 and shipped in `9.0.0` — it became the fix behind [GHSA-q7v9-x93c-xqv3](https://github.com/zip-rs/zip2/security/advisories/GHSA-q7v9-x93c-xqv3) / [CVE-2026-115909](https://osv.dev/vulnerability/CVE-2026-115909) |
 | [#5667](https://github.com/tracel-ai/burn/pull/5667) | `tracel-ai/burn` — a sparse file reported a 3.4 TB size, bypassing the metadata-based length check and driving a multi-TB allocation in the MNIST reader; item counts are now capped at the split size (CWE-770). Merged 2026-09-14; **not in a release yet** |
 | [#167](https://github.com/daac-tools/vibrato/pull/167) | `daac-tools/vibrato` — `matrix.def` declared a connection-matrix size that was allocated up front, so a ~1 KB dictionary could reserve gigabytes (CWE-770 / CWE-400). The allocation now tracks what the file actually contains. Merged 2026-10-03 |
+| [#3962](https://github.com/huggingface/candle/pull/3962) | `huggingface/candle` — the `.npy` header's declared `header_size` drove the header buffer allocation *before* any payload byte was read (CWE-770): a **14-byte file** triggered a 1 GiB pre-allocation and could abort the process. The allocation is now bounded by the bytes actually present. Merged 2026-11-26 by the maintainer |
 | [#2662](https://github.com/contentauth/c2pa-rs/pull/2662) | `contentauth/c2pa-rs` — **regression test only, not a security fix**: covers signing with a certificate that has no `Organization` attribute. Merged 2026-10-29 |
 | [#2665](https://github.com/contentauth/c2pa-rs/pull/2665) | `contentauth/c2pa-rs` — **documentation only**, requested by the maintainer during review of #2664: records that a missing *and* a non-UTF-8 `Organization` attribute both become `None`. Merged 2026-10-30 |
 | [#3451](https://github.com/rustsec/advisory-db/pull/3451) | `rustsec/advisory-db` — **advisory authorship, not a code fix**: authored the RUSTSEC advisory documenting the `zip` symlink unbounded-allocation issue (CVE-2026-115909 / GHSA-q7v9-x93c-xqv3; assigned **RUSTSEC-2026-0429**, patched in `9.0.0`; the underlying fix is #984 above). Merged 2026-11-02 |
@@ -75,12 +76,11 @@ Offensive-security-minded engineer who builds and breaks systems for a living �
 
 
 <details>
-<summary><b>Under review — 12 PRs across upstream projects</b> (click to expand)</summary>
+<summary><b>Under review — 11 PRs across upstream projects</b> (click to expand)</summary>
 
 | Repo | PR | What it fixes | Size |
 |---|---|---|---|
 | huggingface/candle | [#3970](https://github.com/huggingface/candle/pull/3970) | ggml: unbounded allocations from untrusted values | +126 |
-| huggingface/candle | [#3962](https://github.com/huggingface/candle/pull/3962) | npy: unbounded allocation when reading arrays | +38 |
 | huggingface/candle | [#3961](https://github.com/huggingface/candle/pull/3961) | pickle: unbounded allocation in binary protocol | +53 |
 | rustsec/advisory-db | [#3338](https://github.com/rustsec/advisory-db/pull/3338) | RUSTSEC unmaintained advisory for finalfusion (CWE-770) — maintainer engaged upstream privately | +43 |
 | not-fl3/nanoserde | [#172](https://github.com/not-fl3/nanoserde/pull/172) | `DeBin` vs untrusted length prefixes | +110 |
@@ -154,8 +154,9 @@ it's marketing.
 ![zip2](https://img.shields.io/badge/zip-rs%2Fzip2-1%20merged-4C9F38?style=flat-square&logo=rust&logoColor=white)
 ![burn](https://img.shields.io/badge/tracel--ai%2Fburn-1%20merged-4C9F38?style=flat-square&logo=rust&logoColor=white)
 ![vibrato](https://img.shields.io/badge/daac--tools%2Fvibrato-1%20merged-4C9F38?style=flat-square&logo=rust&logoColor=white)
+![candle](https://img.shields.io/badge/huggingface%2Fcandle-1%20merged-4C9F38?style=flat-square&logo=huggingface&logoColor=white)
 ![c2pa-rs](https://img.shields.io/badge/contentauth%2Fc2pa--rs-2%20merged-4C9F38?style=flat-square&logo=rust&logoColor=white)
-![rustsec](https://img.shields.io/badge/rustsec%2Fadvisory--db-1%20merged-4C9F38?style=flat-square&logo=rust&logoColor=white)
+![rustsec](https://img.shields.io/badge/rustsec%2Fadvisory--db-2%20merged-4C9F38?style=flat-square&logo=rust&logoColor=white)
 ![GHSA](https://img.shields.io/badge/GHSA-2%20advisory%20credits-4C9F38?style=flat-square&logo=github)
 ![CVE](https://img.shields.io/badge/CVE-CVE--2026--115909-red?style=flat-square)
 ![OWASP](https://img.shields.io/badge/OWASP-Top%2010-000000?style=flat-square)
