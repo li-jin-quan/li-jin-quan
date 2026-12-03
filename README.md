@@ -1,11 +1,11 @@
 <h1 align="center">👋 Hi, I'm Li Jinquan (李金泉)</h1>
-<h3 align="center">🛡️ Security Engineer · 🤖 AI-native Builder · 🦀 Rust · 10+ yrs in software engineering</h3>
+<h3 align="center">🛡️ Security Engineer · 🤖 AI-native Builder · 🦀 Rust · 11 yrs in software engineering</h3>
 
 <p align="center">
   <a href="https://github.com/li-jin-quan"><img src="https://img.shields.io/badge/GitHub-li--jin--quan-181717?style=flat-square&logo=github&logoColor=white"></a>
   <a href="https://github.com/sonos/tract/pulls?q=is%3Apr+author%3Ali-jin-quan+is%3Amerged"><img src="https://img.shields.io/badge/sonos%2Ftract-4%20security%20PRs%20merged-4C9F38?style=flat-square&logo=rust&logoColor=white"></a>
   <img src="https://img.shields.io/badge/Upstream%20PRs-28%20%C2%B7%2013%20merged-blueviolet?style=flat-square">
-  <img src="https://img.shields.io/badge/GHSA-2%20advisory%20credits-4C9F38?style=flat-square&logo=github">
+  <img src="https://img.shields.io/badge/GHSA-1%20advisory%20credit-4C9F38?style=flat-square&logo=github">
   <img src="https://img.shields.io/badge/CVE-CVE--2026--115909-red?style=flat-square">
   <img src="https://img.shields.io/badge/RUSTSEC-2%20advisories%20authored-4C9F38?style=flat-square&logo=rust&logoColor=white">
   <a href="https://t.me/vuln7_lab"><img src="https://img.shields.io/badge/Telegram-%40vuln7__lab-26A5E4?style=flat-square&logo=telegram&logoColor=white"></a>
@@ -54,15 +54,13 @@ Offensive-security-minded engineer who builds and breaks systems for a living �
 | [#2796](https://github.com/sonos/tract/pull/2796) | `fix(tensorflow): return errors instead of panicking` — malformed `TensorProto` panicked instead of erroring (CWE-248) |
 | [#2814](https://github.com/sonos/tract/pull/2814) | `Add missing sign checks on loader dims casts` (onnx / tflite) — negative dims became huge `usize` after the cast |
 | [#984](https://github.com/zip-rs/zip2/pull/984) | `zip-rs/zip2` — a symlink entry with a huge **declared** size drove `with_capacity` before a single byte was read (CWE-770). Merged through GitHub's merge queue on 2026-09-14 and shipped in `9.0.0` — it became the fix behind [GHSA-q7v9-x93c-xqv3](https://github.com/zip-rs/zip2/security/advisories/GHSA-q7v9-x93c-xqv3) / [CVE-2026-115909](https://osv.dev/vulnerability/CVE-2026-115909) |
-| [#5667](https://github.com/tracel-ai/burn/pull/5667) | `tracel-ai/burn` — a sparse file reported a 3.4 TB size, bypassing the metadata-based length check and driving a multi-TB allocation in the MNIST reader; item counts are now capped at the split size (CWE-770). Merged 2026-09-14; **not in a release yet** |
+| [#5667](https://github.com/tracel-ai/burn/pull/5667) | `tracel-ai/burn` — `MnistDataset::read_images` sized its buffer from an item count read straight out of the file header, before reading a single payload byte: `u32::MAX` × 784 asks the allocator for ~3.29 TiB up front (CWE-770). It surfaces as an allocation error, so `catch_unwind` never sees it. Counts are now capped at the split size. Merged 2026-09-14; **not in a release yet** |
 | [#167](https://github.com/daac-tools/vibrato/pull/167) | `daac-tools/vibrato` — `matrix.def` declared a connection-matrix size that was allocated up front, so a ~1 KB dictionary could reserve gigabytes (CWE-770 / CWE-400). The allocation now tracks what the file actually contains. Merged 2026-10-03 |
 | [#3962](https://github.com/huggingface/candle/pull/3962) | `huggingface/candle` — the `.npy` header's declared `header_size` drove the header buffer allocation *before* any payload byte was read (CWE-770): a **14-byte file** triggered a 1 GiB pre-allocation and could abort the process. The allocation is now bounded by the bytes actually present. Merged 2026-11-26 by the maintainer |
 | [#2662](https://github.com/contentauth/c2pa-rs/pull/2662) | `contentauth/c2pa-rs` — **regression test only, not a security fix**: covers signing with a certificate that has no `Organization` attribute. Merged 2026-10-29 |
 | [#2665](https://github.com/contentauth/c2pa-rs/pull/2665) | `contentauth/c2pa-rs` — **documentation only**, requested by the maintainer during review of #2664: records that a missing *and* a non-UTF-8 `Organization` attribute both become `None`. Merged 2026-10-30 |
 | [#3451](https://github.com/rustsec/advisory-db/pull/3451) | `rustsec/advisory-db` — **advisory authorship, not a code fix**: authored the RUSTSEC advisory documenting the `zip` symlink unbounded-allocation issue (CVE-2026-115909 / GHSA-q7v9-x93c-xqv3; assigned **RUSTSEC-2026-0429**, patched in `9.0.0`; the underlying fix is #984 above). Merged 2026-11-02 |
 | [#3554](https://github.com/rustsec/advisory-db/pull/3554) | `rustsec/advisory-db` — **advisory authorship, not a code fix**: authored the RUSTSEC advisory documenting the `eazip` symlink-target validation issue on Windows (**RUSTSEC-2026-0503**, CVSS 7.9, patched in `0.2.7`; see the eazip disclosure cycle below). Merged 2026-11-12 within ~2.5 hours of submission |
-
-**[GHSA-6ffw-f7m6-gpxj](https://github.com/sonos/tract/security/advisories/GHSA-6ffw-f7m6-gpxj)** — I'm credited as the reporter. **Published 2026-10-09**; no CVE ID has been issued for this advisory as of 2026-11-04. It covers an unbounded allocation in the String branch of `tract-nnef::tensors::read_tensor` (CWE-770): a 3-byte crafted input forced a 128 MiB pre-allocation before a single payload byte was read — a ~4×10⁷ amplification. Patched in `0.21.18` / `0.22.4` / `0.23.7`.
 
 **[GHSA-q7v9-x93c-xqv3](https://github.com/zip-rs/zip2/security/advisories/GHSA-q7v9-x93c-xqv3)** — **High 7.5**, published 2026-10-22. I'm credited as the **remediation developer** (the reporter and finder are `kirk-baird` and `secstant-sigp` — credit where it's due). It covers the symlink branch of `ZipArchive::extract_internal()`, which allocated its buffer from the declared size before reading any entry data (CWE-400 / CWE-789): a 112-byte archive aborts the extracting process with SIGABRT. My PR #984 is the fix; patched in `9.0.0`. **CVE-2026-115909** was assigned on 2026-10-26 and picked up by OSV on 2026-10-27.
 
@@ -157,7 +155,7 @@ it's marketing.
 ![candle](https://img.shields.io/badge/huggingface%2Fcandle-1%20merged-4C9F38?style=flat-square&logo=huggingface&logoColor=white)
 ![c2pa-rs](https://img.shields.io/badge/contentauth%2Fc2pa--rs-2%20merged-4C9F38?style=flat-square&logo=rust&logoColor=white)
 ![rustsec](https://img.shields.io/badge/rustsec%2Fadvisory--db-2%20merged-4C9F38?style=flat-square&logo=rust&logoColor=white)
-![GHSA](https://img.shields.io/badge/GHSA-2%20advisory%20credits-4C9F38?style=flat-square&logo=github)
+![GHSA](https://img.shields.io/badge/GHSA-1%20advisory%20credit-4C9F38?style=flat-square&logo=github)
 ![CVE](https://img.shields.io/badge/CVE-CVE--2026--115909-red?style=flat-square)
 ![OWASP](https://img.shields.io/badge/OWASP-Top%2010-000000?style=flat-square)
 ![Web3](https://img.shields.io/badge/Web3-Smart%20Contract%20Audit-F16822?style=flat-square&logo=ethereum&logoColor=white)
