@@ -5,7 +5,7 @@
   <a href="https://github.com/li-jin-quan"><img src="https://img.shields.io/badge/GitHub-li--jin--quan-181717?style=flat-square&logo=github&logoColor=white"></a>
   <a href="https://github.com/sonos/tract/pulls?q=is%3Apr+author%3Ali-jin-quan+is%3Amerged"><img src="https://img.shields.io/badge/sonos%2Ftract-4%20security%20PRs%20merged-4C9F38?style=flat-square&logo=rust&logoColor=white"></a>
   <img src="https://img.shields.io/badge/Upstream%20PRs-28%20%C2%B7%2013%20merged-blueviolet?style=flat-square">
-  <img src="https://img.shields.io/badge/GHSA-1%20advisory%20credit-4C9F38?style=flat-square&logo=github">
+  <img src="https://img.shields.io/badge/GHSA-2%20advisory%20credits-4C9F38?style=flat-square&logo=github">
   <img src="https://img.shields.io/badge/CVE-CVE--2026--115909-red?style=flat-square">
   <img src="https://img.shields.io/badge/RUSTSEC-2%20advisories%20authored-4C9F38?style=flat-square&logo=rust&logoColor=white">
   <a href="https://t.me/vuln7_lab"><img src="https://img.shields.io/badge/Telegram-%40vuln7__lab-26A5E4?style=flat-square&logo=telegram&logoColor=white"></a>
@@ -32,7 +32,7 @@ issue? DM me on Telegram — I read everything, and I answer security reports fi
 
 Offensive-security-minded engineer who builds and breaks systems for a living — then ships the fixes.
 
-- 🕵️ **Security researcher** — independent audits of the Rust AI/ML supply chain: **28 upstream PRs** submitted (CWE-770 / CWE-190 / CWE-248 class), of which **13 are merged** — 4 in `sonos/tract`, 1 in `huggingface/hf-hub`, 1 in `huggingface/candle`, 1 in `zip-rs/zip2`, 1 in `tracel-ai/burn`, 1 in `daac-tools/vibrato`, 2 in `contentauth/c2pa-rs`, 2 advisories in `rustsec/advisory-db` — and 11 are under review (four are non-security: one unmaintained advisory, one feature, one test-only change, one documentation-only). Every one is a substantive change to upstream code, not a typo fix — see the list below. Two published GitHub Security Advisories carry my credit: one as **reporter** (`sonos/tract`), one as **remediation developer** (`zip-rs/zip2`). Plus a full private-disclosure cycle on `eazip`: report → maintainer fix → signed credit in the release notes → RUSTSEC advisory authored.
+- 🕵️ **Security researcher** — independent audits of the Rust AI/ML supply chain: **28 upstream PRs** submitted (CWE-770 / CWE-190 / CWE-248 class), of which **13 are merged** — 4 in `sonos/tract`, 1 in `huggingface/hf-hub`, 1 in `huggingface/candle`, 1 in `zip-rs/zip2`, 1 in `tracel-ai/burn`, 1 in `daac-tools/vibrato`, 2 in `contentauth/c2pa-rs`, 2 advisories in `rustsec/advisory-db` — and 11 are under review (four are non-security: one unmaintained advisory, one feature, one test-only change, one documentation-only). Every one is a substantive change to upstream code, not a typo fix — see the list below. Two published GitHub Security Advisories carry my credit: one as **reporter** ([GHSA-6ffw-f7m6-gpxj](https://github.com/sonos/tract/security/advisories/GHSA-6ffw-f7m6-gpxj), `sonos/tract`), one as **remediation developer** ([GHSA-q7v9-x93c-xqv3](https://github.com/zip-rs/zip2/security/advisories/GHSA-q7v9-x93c-xqv3), `zip-rs/zip2`). Plus a full private-disclosure cycle on `eazip`: report → maintainer fix → signed credit in the release notes → RUSTSEC advisory authored.
 - 🌐 **International bounty experience** — registered researcher on HackerOne (`0xNuoyaArk`) and Immunefi (Web3 / smart-contract security); familiar with report writing and triage workflows end to end.
 - 🦀 **Rust deep-diver** — using Rust since 2016; strong on ownership, borrowing, `unsafe`, FFI, and system-level security.
 - 🤖 **AI-native** — private LLM deployment, AI coding assistants, RAG-based customer service, DevSecOps.
@@ -155,7 +155,7 @@ it's marketing.
 ![candle](https://img.shields.io/badge/huggingface%2Fcandle-1%20merged-4C9F38?style=flat-square&logo=huggingface&logoColor=white)
 ![c2pa-rs](https://img.shields.io/badge/contentauth%2Fc2pa--rs-2%20merged-4C9F38?style=flat-square&logo=rust&logoColor=white)
 ![rustsec](https://img.shields.io/badge/rustsec%2Fadvisory--db-2%20merged-4C9F38?style=flat-square&logo=rust&logoColor=white)
-![GHSA](https://img.shields.io/badge/GHSA-1%20advisory%20credit-4C9F38?style=flat-square&logo=github)
+![GHSA](https://img.shields.io/badge/GHSA-2%20advisory%20credits-4C9F38?style=flat-square&logo=github)
 ![CVE](https://img.shields.io/badge/CVE-CVE--2026--115909-red?style=flat-square)
 ![OWASP](https://img.shields.io/badge/OWASP-Top%2010-000000?style=flat-square)
 ![Web3](https://img.shields.io/badge/Web3-Smart%20Contract%20Audit-F16822?style=flat-square&logo=ethereum&logoColor=white)
