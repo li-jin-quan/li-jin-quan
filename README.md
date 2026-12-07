@@ -4,7 +4,7 @@
 <p align="center">
   <a href="https://github.com/li-jin-quan"><img src="https://img.shields.io/badge/GitHub-li--jin--quan-181717?style=flat-square&logo=github&logoColor=white"></a>
   <a href="https://github.com/sonos/tract/pulls?q=is%3Apr+author%3Ali-jin-quan+is%3Amerged"><img src="https://img.shields.io/badge/sonos%2Ftract-4%20security%20PRs%20merged-4C9F38?style=flat-square&logo=rust&logoColor=white"></a>
-  <img src="https://img.shields.io/badge/Upstream%20PRs-28%20%C2%B7%2013%20merged-blueviolet?style=flat-square">
+  <img src="https://img.shields.io/badge/Upstream%20PRs-29%20%C2%B7%2013%20merged-blueviolet?style=flat-square">
   <img src="https://img.shields.io/badge/GHSA-2%20advisory%20credits-4C9F38?style=flat-square&logo=github">
   <img src="https://img.shields.io/badge/CVE-CVE--2026--115909-red?style=flat-square">
   <img src="https://img.shields.io/badge/RUSTSEC-2%20advisories%20authored-4C9F38?style=flat-square&logo=rust&logoColor=white">
@@ -32,7 +32,7 @@ issue? DM me on Telegram — I read everything, and I answer security reports fi
 
 Offensive-security-minded engineer who builds and breaks systems for a living — then ships the fixes.
 
-- 🕵️ **Security researcher** — independent audits of the Rust AI/ML supply chain: **28 upstream PRs** submitted (CWE-770 / CWE-190 / CWE-248 class), of which **13 are merged** — 4 in `sonos/tract`, 1 in `huggingface/hf-hub`, 1 in `huggingface/candle`, 1 in `zip-rs/zip2`, 1 in `tracel-ai/burn`, 1 in `daac-tools/vibrato`, 2 in `contentauth/c2pa-rs`, 2 advisories in `rustsec/advisory-db` — and 11 are under review (four are non-security: one unmaintained advisory, one feature, one test-only change, one documentation-only). Every one is a substantive change to upstream code, not a typo fix — see the list below. Two published GitHub Security Advisories carry my credit: one as **reporter** ([GHSA-6ffw-f7m6-gpxj](https://github.com/sonos/tract/security/advisories/GHSA-6ffw-f7m6-gpxj), `sonos/tract`), one as **remediation developer** ([GHSA-q7v9-x93c-xqv3](https://github.com/zip-rs/zip2/security/advisories/GHSA-q7v9-x93c-xqv3), `zip-rs/zip2`). Plus a full private-disclosure cycle on `eazip`: report → maintainer fix → signed credit in the release notes → RUSTSEC advisory authored.
+- 🕵️ **Security researcher** — independent audits of the Rust AI/ML supply chain: **29 upstream PRs** submitted (CWE-770 / CWE-190 / CWE-248 class), of which **13 are merged** — 4 in `sonos/tract`, 1 in `huggingface/hf-hub`, 1 in `huggingface/candle`, 1 in `zip-rs/zip2`, 1 in `tracel-ai/burn`, 1 in `daac-tools/vibrato`, 2 in `contentauth/c2pa-rs`, 2 advisories in `rustsec/advisory-db` — and 12 are under review (five are non-security: one unmaintained advisory, one advisory mirroring an already-public CVE, one feature, one test-only change, one documentation-only). Every one is a substantive change to upstream code, not a typo fix — see the list below. Two published GitHub Security Advisories carry my credit: one as **reporter** ([GHSA-6ffw-f7m6-gpxj](https://github.com/sonos/tract/security/advisories/GHSA-6ffw-f7m6-gpxj), `sonos/tract`), one as **remediation developer** ([GHSA-q7v9-x93c-xqv3](https://github.com/zip-rs/zip2/security/advisories/GHSA-q7v9-x93c-xqv3), `zip-rs/zip2`). Plus a full private-disclosure cycle on `eazip`: report → maintainer fix → signed credit in the release notes → RUSTSEC advisory authored.
 - 🌐 **International bounty experience** — registered researcher on HackerOne (`0xNuoyaArk`) and Immunefi (Web3 / smart-contract security); familiar with report writing and triage workflows end to end.
 - 🦀 **Rust deep-diver** — using Rust since 2016; strong on ownership, borrowing, `unsafe`, FFI, and system-level security.
 - 🤖 **AI-native** — private LLM deployment, AI coding assistants, RAG-based customer service, DevSecOps.
@@ -74,12 +74,13 @@ Offensive-security-minded engineer who builds and breaks systems for a living �
 
 
 <details>
-<summary><b>Under review — 11 PRs across upstream projects</b> (click to expand)</summary>
+<summary><b>Under review — 12 PRs across upstream projects</b> (click to expand)</summary>
 
 | Repo | PR | What it fixes | Size |
 |---|---|---|---|
 | huggingface/candle | [#3970](https://github.com/huggingface/candle/pull/3970) | ggml: unbounded allocations from untrusted values | +126 |
 | huggingface/candle | [#3961](https://github.com/huggingface/candle/pull/3961) | pickle: unbounded allocation in binary protocol | +53 |
+| rustsec/advisory-db | [#3719](https://github.com/rustsec/advisory-db/pull/3719) | **advisory authorship, not a code fix**: mirrors DataDog's already-public GHSA / CVE-2026-54788 (unbounded W3C `tracestate` parsing, CWE-770) into RustSec for `cargo audit` | +38 |
 | rustsec/advisory-db | [#3338](https://github.com/rustsec/advisory-db/pull/3338) | RUSTSEC unmaintained advisory for finalfusion (CWE-770) — maintainer engaged upstream privately | +43 |
 | not-fl3/nanoserde | [#172](https://github.com/not-fl3/nanoserde/pull/172) | `DeBin` vs untrusted length prefixes | +110 |
 | finalfusion/finalfusion-rust | [#203](https://github.com/finalfusion/finalfusion-rust/pull/203) | format readers vs untrusted length prefixes | +272 |
