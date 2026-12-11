@@ -4,10 +4,10 @@
 <p align="center">
   <a href="https://github.com/li-jin-quan"><img src="https://img.shields.io/badge/GitHub-li--jin--quan-181717?style=flat-square&logo=github&logoColor=white"></a>
   <a href="https://github.com/sonos/tract/pulls?q=is%3Apr+author%3Ali-jin-quan+is%3Amerged"><img src="https://img.shields.io/badge/sonos%2Ftract-4%20security%20PRs%20merged-4C9F38?style=flat-square&logo=rust&logoColor=white"></a>
-  <img src="https://img.shields.io/badge/Upstream%20PRs-29%20%C2%B7%2013%20merged-blueviolet?style=flat-square">
+  <img src="https://img.shields.io/badge/Upstream%20PRs-31%20%C2%B7%2016%20merged-blueviolet?style=flat-square">
   <img src="https://img.shields.io/badge/GHSA-2%20advisory%20credits-4C9F38?style=flat-square&logo=github">
   <img src="https://img.shields.io/badge/CVE-CVE--2026--115909-red?style=flat-square">
-  <img src="https://img.shields.io/badge/RUSTSEC-4%20advisories%20authored-4C9F38?style=flat-square&logo=rust&logoColor=white">
+  <img src="https://img.shields.io/badge/RUSTSEC-5%20advisories%20authored-4C9F38?style=flat-square&logo=rust&logoColor=white">
   <a href="https://t.me/vuln7_lab"><img src="https://img.shields.io/badge/Telegram-%40vuln7__lab-26A5E4?style=flat-square&logo=telegram&logoColor=white"></a>
 </p>
 
@@ -32,7 +32,7 @@ issue? DM me on Telegram — I read everything, and I answer security reports fi
 
 Offensive-security-minded engineer who builds and breaks systems for a living — then ships the fixes.
 
-- 🕵️ **Security researcher** — independent audits of the Rust AI/ML supply chain: **31 upstream PRs** submitted (CWE-770 / CWE-190 / CWE-248 class), of which **15 are merged** — 4 in `sonos/tract`, 1 in `huggingface/hf-hub`, 1 in `huggingface/candle`, 1 in `zip-rs/zip2`, 1 in `tracel-ai/burn`, 1 in `daac-tools/vibrato`, 2 in `contentauth/c2pa-rs`, 4 advisories in `rustsec/advisory-db` — and 12 are under review (five are non-security: one unmaintained advisory, one advisory mirroring an already-public CVE, one feature, one test-only change, one documentation-only). Every one is a substantive change to upstream code, not a typo fix — see the list below. Two published GitHub Security Advisories carry my credit: one as **reporter** ([GHSA-6ffw-f7m6-gpxj](https://github.com/sonos/tract/security/advisories/GHSA-6ffw-f7m6-gpxj), `sonos/tract`), one as **remediation developer** ([GHSA-q7v9-x93c-xqv3](https://github.com/zip-rs/zip2/security/advisories/GHSA-q7v9-x93c-xqv3), `zip-rs/zip2`). Plus a full private-disclosure cycle on `eazip`: report → maintainer fix → signed credit in the release notes → RUSTSEC advisory authored.
+- 🕵️ **Security researcher** — independent audits of the Rust AI/ML supply chain: **31 upstream PRs** submitted (CWE-770 / CWE-190 / CWE-248 class), of which **16 are merged** — 4 in `sonos/tract`, 1 in `huggingface/hf-hub`, 1 in `huggingface/candle`, 1 in `zip-rs/zip2`, 1 in `tracel-ai/burn`, 1 in `daac-tools/vibrato`, 2 in `contentauth/c2pa-rs`, 5 advisories in `rustsec/advisory-db` — and 11 are under review (five are non-security: one unmaintained advisory, one advisory mirroring an already-public CVE, one feature, one test-only change, one documentation-only). Every one is a substantive change to upstream code, not a typo fix — see the list below. Two published GitHub Security Advisories carry my credit: one as **reporter** ([GHSA-6ffw-f7m6-gpxj](https://github.com/sonos/tract/security/advisories/GHSA-6ffw-f7m6-gpxj), `sonos/tract`), one as **remediation developer** ([GHSA-q7v9-x93c-xqv3](https://github.com/zip-rs/zip2/security/advisories/GHSA-q7v9-x93c-xqv3), `zip-rs/zip2`). Plus a full private-disclosure cycle on `eazip`: report → maintainer fix → signed credit in the release notes → RUSTSEC advisory authored.
 - 🌐 **International bounty experience** — registered researcher on HackerOne (`0xNuoyaArk`) and Immunefi (Web3 / smart-contract security); familiar with report writing and triage workflows end to end.
 - 🦀 **Rust deep-diver** — using Rust since 2016; strong on ownership, borrowing, `unsafe`, FFI, and system-level security.
 - 🤖 **AI-native** — private LLM deployment, AI coding assistants, RAG-based customer service, DevSecOps.
@@ -44,7 +44,7 @@ Offensive-security-minded engineer who builds and breaks systems for a living �
 
 ## 🚀 Open-Source Security Work
 
-### Merged — 15 PRs across 8 repositories
+### Merged — 16 PRs across 8 repositories
 
 | PR | What it fixes |
 |---|---|
@@ -63,6 +63,7 @@ Offensive-security-minded engineer who builds and breaks systems for a living �
 | [#3554](https://github.com/rustsec/advisory-db/pull/3554) | `rustsec/advisory-db` — **advisory authorship, not a code fix**: authored the RUSTSEC advisory documenting the `eazip` symlink-target validation issue on Windows (**RUSTSEC-2026-0503**, CVSS 7.9, patched in `0.2.7`; see the eazip disclosure cycle below). Merged 2026-11-12 within ~2.5 hours of submission |
 | [#3719](https://github.com/rustsec/advisory-db/pull/3719) | `rustsec/advisory-db` — **advisory authorship, not a code fix**: mirrors DataDog's already-public GHSA / CVE-2026-54788 (unbounded W3C `tracestate` parsing, CWE-770) into RustSec for `cargo audit`; assigned **RUSTSEC-2026-0660**, patched in `0.3.3`. Merged 2026-12-08 |
 | [#3734](https://github.com/rustsec/advisory-db/pull/3734) | `rustsec/advisory-db` — **advisory authorship, not a code fix**: mirrors the upstream-published GHSA / CVE-2026-18140 (unbounded recursion in `aws-smithy-json`, CWE-674) into RustSec for `cargo audit`; assigned **RUSTSEC-2026-0661**, patched in `0.62.7`. Merged 2026-12-09 |
+| [#3741](https://github.com/rustsec/advisory-db/pull/3741) | `rustsec/advisory-db` — **advisory authorship, not a code fix**: mirrors the upstream-published GHSA / CVE-2026-144412 (oversized UDP datagram stops Windows reception in `gotatun`, CWE-755) into RustSec for `cargo audit`; assigned **RUSTSEC-2026-0663**, patched in `0.10.0`. Merged 2026-12-10 |
 
 **[GHSA-q7v9-x93c-xqv3](https://github.com/zip-rs/zip2/security/advisories/GHSA-q7v9-x93c-xqv3)** — **High 7.5**, published 2026-10-22. I'm credited as the **remediation developer** (the reporter and finder are `kirk-baird` and `secstant-sigp` — credit where it's due). It covers the symlink branch of `ZipArchive::extract_internal()`, which allocated its buffer from the declared size before reading any entry data (CWE-400 / CWE-789): a 112-byte archive aborts the extracting process with SIGABRT. My PR #984 is the fix; patched in `9.0.0`. **CVE-2026-115909** was assigned on 2026-10-26 and picked up by OSV on 2026-10-27.
 
@@ -76,14 +77,13 @@ Offensive-security-minded engineer who builds and breaks systems for a living �
 
 
 <details>
-<summary><b>Under review — 12 PRs across upstream projects</b> (click to expand)</summary>
+<summary><b>Under review — 11 PRs across upstream projects</b> (click to expand)</summary>
 
 | Repo | PR | What it fixes | Size |
 |---|---|---|---|
 | huggingface/candle | [#3970](https://github.com/huggingface/candle/pull/3970) | ggml: unbounded allocations from untrusted values | +126 |
 | huggingface/candle | [#3961](https://github.com/huggingface/candle/pull/3961) | pickle: unbounded allocation in binary protocol | +53 |
 | rustsec/advisory-db | [#3338](https://github.com/rustsec/advisory-db/pull/3338) | RUSTSEC unmaintained advisory for finalfusion (CWE-770) — maintainer engaged upstream privately | +43 |
-| rustsec/advisory-db | [#3741](https://github.com/rustsec/advisory-db/pull/3741) | **advisory authorship, not a code fix**: mirrors the upstream-published GHSA / CVE-2026-144412 (oversized UDP datagram stops Windows reception in `gotatun`, CWE-755) into RustSec for `cargo audit` | +34 |
 | not-fl3/nanoserde | [#172](https://github.com/not-fl3/nanoserde/pull/172) | `DeBin` vs untrusted length prefixes | +110 |
 | finalfusion/finalfusion-rust | [#203](https://github.com/finalfusion/finalfusion-rust/pull/203) | format readers vs untrusted length prefixes | +272 |
 | ExpHP/npyz | [#84](https://github.com/ExpHP/npyz/pull/84) | `read_header` vs untrusted `header_size` | +16 |
@@ -157,7 +157,7 @@ it's marketing.
 ![vibrato](https://img.shields.io/badge/daac--tools%2Fvibrato-1%20merged-4C9F38?style=flat-square&logo=rust&logoColor=white)
 ![candle](https://img.shields.io/badge/huggingface%2Fcandle-1%20merged-4C9F38?style=flat-square&logo=huggingface&logoColor=white)
 ![c2pa-rs](https://img.shields.io/badge/contentauth%2Fc2pa--rs-2%20merged-4C9F38?style=flat-square&logo=rust&logoColor=white)
-![rustsec](https://img.shields.io/badge/rustsec%2Fadvisory--db-2%20merged-4C9F38?style=flat-square&logo=rust&logoColor=white)
+![rustsec](https://img.shields.io/badge/rustsec%2Fadvisory--db-5%20merged-4C9F38?style=flat-square&logo=rust&logoColor=white)
 ![GHSA](https://img.shields.io/badge/GHSA-2%20advisory%20credits-4C9F38?style=flat-square&logo=github)
 ![CVE](https://img.shields.io/badge/CVE-CVE--2026--115909-red?style=flat-square)
 ![OWASP](https://img.shields.io/badge/OWASP-Top%2010-000000?style=flat-square)
